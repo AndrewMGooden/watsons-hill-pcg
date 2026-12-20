@@ -241,7 +241,17 @@
 
   /* ---------- Live stream + latest services, straight from YouTube ---------- */
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const RECENT_MS = 8 * 3600e3;                  // a video this new might still be streaming
+  // Sunday streams are usually scheduled on YouTube the day before, so a video up to
+  // 36 hours old may be today's broadcast. It counts as live when YouTube reports no fixed
+  // length (still streaming) and either it was created in the last 4 hours (a special
+  // service) or it's around a regular service time. That stops a stream scheduled for
+  // tomorrow from showing as "Live now" tonight.
+  const CANDIDATE_MS = 36 * 3600e3, FRESH_MS = 4 * 3600e3;
+  function inServiceWindow(nowUTC) {
+    const ja = new Date(nowUTC + JA_OFFSET);
+    const h = ja.getUTCHours() + ja.getUTCMinutes() / 60;
+    return EVENTS.some(ev => ev.day === ja.getUTCDay() && h >= ev.hour - 0.75 && h <= ev.hour + ev.dur + 1.5);
+  }
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   function niceTitle(raw) {
     // "Welcome To Service Sunday-December 13,2026-Thanks For Joining Us!" -> "Sunday Service"
@@ -296,12 +306,14 @@
     } catch (_) { return; }                       // offline or local preview: keep the built-in list
     if (!latest.length) return;
     featured = latest[0];
-    const recent = Date.now() - new Date(featured.published).getTime() < RECENT_MS;
+    const age = Date.now() - new Date(featured.published).getTime();
+    const recent = age < CANDIDATE_MS;
 
     if (recent) {
       // Possibly live: load the real player for it and ask.
       if (playerId !== featured.id || !player) await mountPlayer(featured.id);
-      const live = !!player && typeof player.getDuration === 'function' && player.getDuration() === 0;
+      const streaming = !!player && typeof player.getDuration === 'function' && player.getDuration() === 0;
+      const live = streaming && (age < FRESH_MS || inServiceWindow(Date.now()));
       showFeatured(featured, live);
     } else {
       if (!player && box.dataset.id !== featured.id) {

@@ -417,6 +417,8 @@ button { font: inherit; cursor: pointer; }
 .socials svg { width: 20px; height: 20px; fill: #fff; }
 .footer__base { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 26px; font-size: .85rem; }
 .footer__base a { text-decoration: none; color: var(--gold-2); }
+.footer__credit { margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.06); text-align: center; font-size: .82rem; letter-spacing: .04em; color: rgba(255,255,255,.55); }
+.footer__credit strong { color: var(--gold-2); font-weight: 600; }
 
 /* ---------- Toast ---------- */
 .toast { position: fixed; left: 50%; bottom: 28px; translate: -50% 0; z-index: 120; padding: 14px 22px; border-radius: 999px; background: var(--plum-800); color: #fff; box-shadow: var(--shadow-lg); font-weight: 500; animation: pop .3s var(--ease); }

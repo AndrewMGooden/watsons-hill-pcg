@@ -39,7 +39,24 @@ async function getLatest() {
   }
 }
 
-export default async () => {
+async function diagnose() {
+  const res = await fetch(`https://www.youtube.com/channel/${CHANNEL}/live`, {
+    headers: { 'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9' }, redirect: 'manual',
+  });
+  const html = res.status < 300 ? await res.text() : '';
+  return {
+    status: res.status, location: res.headers.get('location'), length: html.length,
+    title: (html.match(/<title>([^<]*)</) || [])[1],
+    canonical: (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1],
+    isLive: html.includes('"isLive":true'), consent: /consent\.youtube|before you continue/i.test(html),
+    botCheck: /not a bot|unusual traffic/i.test(html),
+  };
+}
+
+export default async (req) => {
+  if (new URL(req.url).searchParams.has('diag')) {
+    return Response.json(await diagnose(), { headers: { 'Cache-Control': 'no-store' } });
+  }
   const [live, latest] = await Promise.all([getLive(), getLatest()]);
   return new Response(JSON.stringify({ ...live, latest, checked: new Date().toISOString() }), {
     headers: {

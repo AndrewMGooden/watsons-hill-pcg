@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watson's Hill Pentecostal Church of God | Downs, Manchester, Jamaica</title>
+  <meta name="description" content="Watson's Hill Pentecostal Church of God in Downs District, Manchester, Jamaica. Led by Rev. Kayan Powell. Sunday worship 11:00 AM, streamed live on YouTube. One Church, One Community, with Big Hearts.">
+  <meta property="og:title" content="Watson's Hill Pentecostal Church of God">
+  <meta property="og:description" content="One Church. One Community. Big Hearts. Join us Sundays at 11:00 AM in Downs, Manchester, or watch live on YouTube.">
+  <meta property="og:image" content="assets/img/church-building.jpg">
+  <meta name="theme-color" content="#1a0b24">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a1238'/%3E%3Cpath d='M28 12h8v14h12v8H36v18h-8V34H16v-8h12z' fill='%23e9b44c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="top">
+  <div class="nav__inner">
+    <a href="#top" class="brand" aria-label="Watson's Hill Pentecostal Church of God, home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M28 8h8v16h14v8H36v24h-8V32H14v-8h14z"/></svg>
+      </span>
+      <span class="brand__text">
+        <strong>Watson's Hill</strong>
+        <small>Pentecostal Church of God</small>
+      </span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#welcome">Welcome</a>
+      <a href="#pastor">Our Pastor</a>
+      <a href="#gather">Gatherings</a>
+      <a href="#watch">Watch</a>
+      <a href="#ministries">Ministries</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn btn--live nav__cta" href="https://www.youtube.com/channel/UC4GcZKwvDHW3sz9p_P--r7w" target="_blank" rel="noopener">
+      <span class="pulse" aria-hidden="true"></span> Watch Live
+    </a>
+    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="#welcome">Welcome</a>
+    <a href="#pastor">Our Pastor</a>
+    <a href="#gather">Gatherings</a>
+    <a href="#watch">Watch</a>
+    <a href="#ministries">Ministries</a>
+    <a href="#visit">Visit</a>
+    <a class="btn btn--gold" href="https://www.youtube.com/channel/UC4GcZKwvDHW3sz9p_P--r7w" target="_blank" rel="noopener">Watch Live on YouTube</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__rays" aria-hidden="true"></div>
+  <canvas class="hero__sparks" aria-hidden="true"></canvas>
+
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow reveal"><span class="dot"></span> Downs District · Manchester · Jamaica</p>
+      <h1 class="reveal">
+        One Church.<br>
+        One Community.<br>
+        <em>Big Hearts.</em>
+      </h1>
+      <p class="lead reveal">For more than 60 years, Watson's Hill Pentecostal Church of God has been a place to encounter the transforming power of God, shaping lives through prayer, teaching, evangelism and outreach.</p>
+      <div class="hero__actions reveal">
+        <a class="btn btn--gold btn--lg" href="#visit">Plan Your Visit</a>
+        <a class="btn btn--ghost btn--lg" href="https://www.youtube.com/channel/UC4GcZKwvDHW3sz9p_P--r7w" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          Stream a Service
+        </a>
+      </div>
+
+      <div class="countdown reveal" aria-live="polite">
+        <div class="countdown__label">
+          <span class="countdown__kicker">Next gathering</span>
+          <strong class="countdown__name" id="cd-name">Sunday Worship</strong>
+          <span class="countdown__when" id="cd-when">Sunday · 11:00 AM</span>
+        </div>
+        <div class="countdown__clock" id="cd-clock">
+          <div><b id="cd-d">0</b><span>days</span></div>
+          <div><b id="cd-h">00</b><span>hrs</span></div>
+          <div><b id="cd-m">00</b><span>min</span></div>
+          <div><b id="cd-s">00</b><span>sec</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__visual reveal">
+      <div class="arch">
+        <img src="assets/img/church-building.jpg" alt="The yellow Watson's Hill PCG church building with white columns and a cross" width="786" height="786">
+      </div>
+      <div class="badge-card">
+        <img src="assets/img/pastor-album.jpg" alt="Rev. Kayan Powell">
+        <div>
+          <small>Senior Pastor</small>
+          <strong>Rev. Kayan Powell</strong>
+        </div>
+      </div>
+      <div class="years-seal" aria-label="More than 60 years of faith">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+          <text><textPath href="#circ" textLength="286" lengthAdjust="spacing">PILLAR OF FAITH · BIG HEARTS ·</textPath></text>
+        </svg>
+        <span><b>60+</b>years</span>
+      </div>
+    </div>
+  </div>
+
+  <a href="#welcome" class="scroll-cue" aria-label="Scroll to welcome"><span></span></a>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <span>Prayer</span><i>✦</i><span>Teaching</span><i>✦</i><span>Evangelism</span><i>✦</i><span>Outreach</span><i>✦</i><span>Holiness</span><i>✦</i><span>Fellowship</span><i>✦</i><span>Come Meck We Pray</span><i>✦</i>
+    <span>Prayer</span><i>✦</i><span>Teaching</span><i>✦</i><span>Evangelism</span><i>✦</i><span>Outreach</span><i>✦</i><span>Holiness</span><i>✦</i><span>Fellowship</span><i>✦</i><span>Come Meck We Pray</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ============ WELCOME ============ -->
+<section class="section welcome" id="welcome">
+  <div class="container welcome__grid">
+    <div class="collage reveal">
+      <figure class="collage__a"><img src="assets/img/church-3.jpg" alt="Church members smiling together after service" loading="lazy"></figure>
+      <figure class="collage__b"><img src="assets/img/church-2.jpg" alt="Praise dancers with flowing white and blue flags during worship" loading="lazy"></figure>
+      <figure class="collage__c"><img src="assets/img/service-preaching.jpg" alt="Rev. Powell ministering at the altar" loading="lazy"></figure>
+      <div class="collage__script">Welcome home</div>
+    </div>
+
+    <div class="welcome__copy">
+      <p class="kicker reveal">Welcome to Watson's Hill</p>
+      <h2 class="reveal">A pillar of faith in the hills of <em>Manchester</em>.</h2>
+      <p class="reveal">Nestled in the peaceful community of Downs District, our church has stood for over six decades as a place of spiritual strength for families across Manchester and St. Elizabeth.</p>
+      <p class="reveal">Whether this is your first Sunday or your thousandth, you'll find vibrant worship, strong biblical teaching, authentic fellowship, and a church family ready to pray with you.</p>
+
+      <div class="stats reveal">
+        <div><b data-count="60">0</b><span>+ years serving</span></div>
+        <div><b data-count="4">0</b><span>weekly gatherings</span></div>
+        <div><b data-count="2">0</b><span>parishes reached</span></div>
+        <div><b data-count="1">0</b><span>big family</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISION ============ -->
+<section class="vision">
+  <div class="vision__glow" aria-hidden="true"></div>
+  <div class="container vision__inner">
+    <p class="kicker kicker--light reveal">Our Vision</p>
+    <h2 class="vision__statement reveal">To <span>reach</span> the lost,<br> <span>strengthen</span> believers,<br> and <span>uphold</span> holiness.</h2>
+    <blockquote class="scripture reveal">
+      <p>“Thou shalt love the Lord thy God with all thy heart, and with all thy soul, and with all thy mind… Thou shalt love thy neighbour as thyself.”</p>
+      <cite>Matthew 22:37–39</cite>
+    </blockquote>
+    <div class="pillars">
+      <div class="pillar reveal"><span>01</span><h3>Prayer</h3><p>We are a praying church. Every Wednesday morning we set aside time for fasting and prayer.</p></div>
+      <div class="pillar reveal"><span>02</span><h3>Teaching</h3><p>Sound, Bible-centred teaching that grows faith, from Sunday's pulpit to Tuesday's Bible study.</p></div>
+      <div class="pillar reveal"><span>03</span><h3>Evangelism</h3><p>We carry the gospel beyond our walls with fresh passion to reach the lost.</p></div>
+      <div class="pillar reveal"><span>04</span><h3>Outreach</h3><p>Community-focused care that serves families across Manchester and St. Elizabeth.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PASTOR ============ -->
+<section class="section pastor" id="pastor">
+  <div class="container pastor__grid">
+    <div class="pastor__photo reveal">
+      <div class="pastor__frame">
+        <img src="assets/img/pastor-standing.jpg" alt="Rev. Kayan Powell standing in a dark suit" loading="lazy">
+      </div>
+      <div class="pastor__sig">Rev. Kayan Powell</div>
+    </div>
+
+    <div class="pastor__copy">
+      <p class="kicker reveal">Meet Our Pastor</p>
+      <h2 class="reveal">Rev. Kayan <em>Powell</em></h2>
+      <p class="reveal">With over 18 years of ministry experience, Rev. Kayan Powell leads Watson's Hill with a heart for souls and a passion for God's Word. Under his leadership the church has seen renewed spiritual momentum: vibrant worship, impactful teaching, and a fresh passion for evangelism.</p>
+      <ul class="creds reveal">
+        <li><b>Graduate</b><span>Caribbean Pentecostal College (CPC)</span></li>
+        <li><b>National</b><span>Evangelism Director</span></li>
+        <li><b>Parish</b><span>Overseer for St. Elizabeth</span></li>
+        <li><b>Family</b><span>Husband &amp; father of three sons</span></li>
+      </ul>
+
+      <div class="firstlady reveal">
+        <img src="assets/img/pastor-firstlady.jpg" alt="Rev. Kayan Powell and First Lady Renea Folkes-Powell" loading="lazy">
+        <div>
+          <small>Serving alongside</small>
+          <strong>First Lady Renea Folkes-Powell</strong>
+          <p>Together, Pastor and First Lady Powell shepherd the Watson's Hill family with warmth, wisdom, and prayer.</p>
+        </div>
+      </div>
+
+      <a class="single reveal" href="https://www.youtube.com/results?search_query=Come+Meck+We+Pray+Pastor+Powell" target="_blank" rel="noopener">
+        <img src="assets/img/pastor-album.jpg" alt="Come Meck We Pray single cover art" loading="lazy">
+        <div>
+          <small>Gospel Reggae · Pastor Powell</small>
+          <strong>“Come Meck We Pray”</strong>
+          <span>Listen now <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GATHERINGS ============ -->
+<section class="section gather" id="gather">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker reveal">Weekly Gatherings</p>
+      <h2 class="reveal">There's a place for you <em>every week</em>.</h2>
+      <p class="reveal">All times are Jamaica time. Come as you are; you'll be welcomed like family.</p>
+    </div>
+    <div class="cards4">
+      <article class="gcard reveal" data-day="0" data-hour="11">
+        <div class="gcard__day"><span>Sun</span><b>11:00</b><small>AM</small></div>
+        <h3>Sunday Worship</h3>
+        <p>Spirit-filled praise, powerful preaching and prayer for the whole family. Streamed live on YouTube.</p>
+        <span class="gcard__tag">Next up</span>
+      </article>
+      <article class="gcard reveal" data-day="2" data-hour="19">
+        <div class="gcard__day"><span>Tue</span><b>7:00</b><small>PM</small></div>
+        <h3>Bible Study</h3>
+        <p>Dig deep into the Word together. Bring your Bible, your questions, and a friend.</p>
+        <span class="gcard__tag">Next up</span>
+      </article>
+      <article class="gcard reveal" data-day="3" data-hour="10">
+        <div class="gcard__day"><span>Wed</span><b>10:00</b><small>AM</small></div>
+        <h3>Fasting &amp; Prayer</h3>
+        <p>A midweek altar of consecration, seeking God's face for our families, church and nation.</p>
+        <span class="gcard__tag">Next up</span>
+      </article>
+      <article class="gcard reveal" data-day="5" data-hour="19">
+        <div class="gcard__day"><span>Fri</span><b>7:00</b><small>PM</small></div>
+        <h3>Youth Meeting</h3>
+        <p>Young people on fire for God, with worship, the Word, and real talk about life and faith.</p>
+        <span class="gcard__tag">Next up</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROMO VIDEO ============ -->
+<section class="promo" id="story">
+  <div class="container promo__inner">
+    <div class="promo__copy">
+      <p class="kicker kicker--light reveal">Our Story in 45 Seconds</p>
+      <h2 class="reveal">This is <em>Watson's Hill</em>.</h2>
+      <p class="reveal">Take a look at the family, the worship, and the faith that's been lighting up Downs District for over 60 years. Share it with someone who needs a church home.</p>
+      <div class="hero__actions reveal">
+        <button class="btn btn--gold" id="share-btn" type="button">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a3 3 0 1 0-2.8-4M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm12 6a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+          Share This Church
+        </button>
+        <a class="btn btn--ghost" href="assets/video/watsons-hill-promo.mp4" download>Download Video</a>
+      </div>
+    </div>
+    <div class="promo__player reveal">
+      <video controls playsinline preload="metadata" poster="assets/video/promo-poster.jpg">
+        <source src="assets/video/watsons-hill-promo.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WATCH ============ -->
+<section class="section watch" id="watch">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div>
+        <p class="kicker reveal">Watch &amp; Worship</p>
+        <h2 class="reveal">Can't make it in person? <em>Join us live.</em></h2>
+      </div>
+      <a class="btn btn--yt reveal" href="https://www.youtube.com/channel/UC4GcZKwvDHW3sz9p_P--r7w?sub_confirmation=1" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>
+        Subscribe on YouTube
+      </a>
+    </div>
+
+    <div class="watch__grid">
+      <div class="watch__main reveal">
+        <div class="yt-embed" data-id="1pFHIOamLkI">
+          <img src="assets/img/yt-1pFHIOamLkI.jpg" alt="Sunday service December 20, 2026 thumbnail" loading="lazy">
+          <button class="yt-embed__play" aria-label="Play the Sunday service from December 20, 2026"><svg viewBox="0 0 68 48"><path d="M66.5 7.7A8.5 8.5 0 0 0 60.5 1.7C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4A8.5 8.5 0 0 0 1.5 7.7 89 89 0 0 0 0 24a89 89 0 0 0 1.5 16.3 8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6A89 89 0 0 0 68 24a89 89 0 0 0-1.5-16.3z" fill="#f00"/><path d="M27 34V14l18 10z" fill="#fff"/></svg></button>
+        </div>
+        <div class="watch__meta">
+          <span class="chip">Latest</span>
+          <h3>Sunday Service · December 20, 2026</h3>
+          <p>Thanks for joining us! Worship with the Watson's Hill family wherever you are.</p>
+        </div>
+      </div>
+      <ul class="watch__list">
+        <li class="reveal"><a href="https://www.youtube.com/watch?v=13z40DZSIl0" target="_blank" rel="noopener"><img src="assets/img/yt-13z40DZSIl0.jpg" alt="" loading="lazy"><div><small>Dec 13, 2026</small><strong>Sunday Worship Livestream</strong></div></a></li>
+        <li class="reveal"><a href="https://www.youtube.com/watch?v=dQcds5UCJkw" target="_blank" rel="noopener"><img src="assets/img/yt-dQcds5UCJkw.jpg" alt="" loading="lazy"><div><small>Dec 6, 2026</small><strong>Sunday Service</strong></div></a></li>
+        <li class="reveal"><a href="https://www.youtube.com/watch?v=MK8kv3USQDM" target="_blank" rel="noopener"><img src="assets/img/yt-MK8kv3USQDM.jpg" alt="" loading="lazy"><div><small>Nov 29, 2026</small><strong>Praise &amp; Worship Service</strong></div></a></li>
+        <li class="reveal"><a href="https://www.youtube.com/watch?v=vYVOIHkVxAc" target="_blank" rel="noopener"><img src="assets/img/yt-vYVOIHkVxAc.jpg" alt="" loading="lazy"><div><small>Nov 15, 2026</small><strong>Welcome to Service</strong></div></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MINISTRIES ============ -->
+<section class="section ministries" id="ministries">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker reveal">Get Involved</p>
+      <h2 class="reveal">Find your place to <em>grow &amp; serve</em>.</h2>
+    </div>
+    <div class="mgrid">
+      <article class="mcard mcard--feature reveal" style="--img:url('../assets/img/church-2.jpg')">
+        <div class="mcard__body">
+          <h3>Worship &amp; Praise</h3>
+          <p>Dynamic, Spirit-led worship where every voice, every dance and every heart lifts the name of Jesus.</p>
+        </div>
+      </article>
+      <article class="mcard reveal">
+        <div class="mcard__icon"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.9H22l-6 4.6 2.3 7L12 16.2 5.7 20.5 8 13.5 2 8.9h7.6z"/></svg></div>
+        <h3>Youth Ministry</h3>
+        <p>Friday nights for the next generation to grow bold in faith, friendship and purpose.</p>
+      </article>
+      <article class="mcard reveal">
+        <div class="mcard__icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.3-9C1 8.4 3.3 4 7.2 4c2 0 3.6 1.1 4.8 2.7C13.2 5.1 14.8 4 16.8 4c3.9 0 6.2 4.4 4.5 8-2.3 4.6-9.3 9-9.3 9z"/></svg></div>
+        <h3>Prayer Ministry</h3>
+        <p>Intercession, fasting and prayer meetings. Send us your request and we will stand with you.</p>
+      </article>
+      <article class="mcard reveal">
+        <div class="mcard__icon"><svg viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zM4 21.5A2.5 2.5 0 0 0 6.5 22H20"/></svg></div>
+        <h3>Bible Study</h3>
+        <p>Tuesday evenings in the Word, building disciples rooted in strong biblical teaching.</p>
+      </article>
+      <article class="mcard reveal">
+        <div class="mcard__icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 0c2.8 2.7 4 6.2 4 10s-1.2 7.3-4 10m0-20C9.2 4.7 8 8.2 8 12s1.2 7.3 4 10M2.5 9h19M2.5 15h19"/></svg></div>
+        <h3>Evangelism &amp; Outreach</h3>
+        <p>Taking the love of Christ into the community across Manchester and St. Elizabeth.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section gallery" id="gallery">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker reveal">Life at Watson's Hill</p>
+      <h2 class="reveal">Family. Faith. <em>Fellowship.</em></h2>
+    </div>
+    <div class="ggrid">
+      <button class="gitem gitem--tall reveal" data-full="assets/img/church-3.jpg"><img src="assets/img/church-3.jpg" alt="Church mothers and members celebrating together" loading="lazy"></button>
+      <button class="gitem gitem--wide reveal" data-full="assets/img/church-2.jpg"><img src="assets/img/church-2.jpg" alt="Praise dancers ministering in the sanctuary" loading="lazy"></button>
+      <button class="gitem reveal" data-full="assets/img/church-building.jpg"><img src="assets/img/church-building.jpg" alt="Watson's Hill church building" loading="lazy"></button>
+      <button class="gitem reveal" data-full="assets/img/worship-hall.jpg"><img src="assets/img/worship-hall.jpg" alt="The sanctuary with doves hanging from the balcony" loading="lazy"></button>
+      <button class="gitem gitem--wide reveal" data-full="assets/img/service-preaching.jpg"><img src="assets/img/service-preaching.jpg" alt="Pastor Powell praying with members at the altar" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONNECT ============ -->
+<section class="section connect" id="connect">
+  <div class="container connect__grid">
+    <div class="connect__copy">
+      <p class="kicker reveal">We'd love to hear from you</p>
+      <h2 class="reveal">How can we <em>pray</em> for you?</h2>
+      <p class="reveal">Share a prayer request, ask a question, or let us know you're coming this Sunday so we can welcome you. Your message goes straight to the church office.</p>
+      <div class="connect__verse reveal">
+        <span>“</span>
+        <p>For where two or three are gathered together in my name, there am I in the midst of them.</p>
+        <cite>Matthew 18:20</cite>
+      </div>
+    </div>
+
+    <form class="form reveal" id="connect-form" novalidate>
+      <div class="form__tabs" role="radiogroup" aria-label="Type of message">
+        <label><input type="radio" name="topic" value="Prayer Request" checked><span>Prayer Request</span></label>
+        <label><input type="radio" name="topic" value="Planning a Visit"><span>Plan a Visit</span></label>
+        <label><input type="radio" name="topic" value="General Question"><span>Question</span></label>
+      </div>
+      <div class="form__row">
+        <label class="field"><span>First name *</span><input name="first" required autocomplete="given-name"></label>
+        <label class="field"><span>Last name *</span><input name="last" required autocomplete="family-name"></label>
+      </div>
+      <div class="form__row">
+        <label class="field"><span>Email *</span><input name="email" type="email" required autocomplete="email"></label>
+        <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel"></label>
+      </div>
+      <label class="field"><span>Your message *</span><textarea name="message" rows="5" required placeholder="Type your message or prayer request here…"></textarea></label>
+      <button class="btn btn--plum btn--lg btn--block" type="submit">Send to Watson's Hill</button>
+      <p class="form__note" id="form-note">Opens your email app with your message ready to send to watsonhillpentecostal@gmail.com</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<section class="visit" id="visit">
+  <div class="visit__map">
+    <iframe title="Map to Watson's Hill, Manchester, Jamaica" src="https://maps.google.com/maps?q=Watsons%20Hill%2C%20Manchester%2C%20Jamaica&z=13&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+  <div class="visit__card reveal">
+    <p class="kicker kicker--light">Plan Your Visit</p>
+    <h2>Come home this <em>Sunday</em>.</h2>
+    <ul class="visit__list">
+      <li>
+        <svg viewBox="0 0 24 24"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <div><small>Location</small>Downs District, Watson's Hill P.O.<br>Manchester, Jamaica W.I.</div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <div><small>Sunday Worship</small>11:00 AM · Doors open early</div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+        <div><small>Email</small><a href="mailto:watsonhillpentecostal@gmail.com">watsonhillpentecostal@gmail.com</a></div>
+      </li>
+    </ul>
+    <div class="visit__first">
+      <h3>First time? Here's what to expect</h3>
+      <p>A warm greeting at the door, joyful worship, a Spirit-filled word, and people who are genuinely glad you came. Wear what's comfortable, bring the whole family, and stay after to say hello to Pastor Powell.</p>
+    </div>
+    <a class="btn btn--gold btn--block" href="https://www.google.com/maps/search/?api=1&query=Watsons+Hill+Manchester+Jamaica" target="_blank" rel="noopener">Get Directions</a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a href="#top" class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M28 8h8v16h14v8H36v24h-8V32H14v-8h14z"/></svg></span>
+        <span class="brand__text"><strong>Watson's Hill</strong><small>Pentecostal Church of God</small></span>
+      </a>
+      <p class="footer__tag">One Church, One Community,<br>with <em>Big Hearts</em>.</p>
+      <div class="socials">
+        <a href="https://www.youtube.com/channel/UC4GcZKwvDHW3sz9p_P--r7w" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></a>
+        <a href="https://www.facebook.com/watsonshill.pentecostal" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.1C16.6 2 15.6 2 14.5 2 12 2 10.4 3.5 10.4 6.2V8H8v3.4h2.4V22h3.6V11.4h2.7l.4-3.4z"/></svg></a>
+        <a href="mailto:watsonhillpentecostal@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>Gatherings</h4>
+      <ul class="footer__times">
+        <li><span>Sunday Worship</span><b>11:00 AM</b></li>
+        <li><span>Bible Study · Tue</span><b>7:00 PM</b></li>
+        <li><span>Fasting &amp; Prayer · Wed</span><b>10:00 AM</b></li>
+        <li><span>Youth Meeting · Fri</span><b>7:00 PM</b></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul class="footer__links">
+        <li><a href="#welcome">About Us</a></li>
+        <li><a href="#pastor">Our Pastor</a></li>
+        <li><a href="#story">Our Story (Video)</a></li>
+        <li><a href="#watch">Sermons &amp; Livestream</a></li>
+        <li><a href="#connect">Prayer Requests</a></li>
+        <li><a href="#visit">Plan a Visit</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer__base">
+    <span>© <span id="year">2026</span> Watson's Hill Pentecostal Church of God · Downs, Manchester, Jamaica</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox__close" aria-label="Close">×</button>
+  <img alt="">
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

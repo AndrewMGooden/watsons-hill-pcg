@@ -106,7 +106,8 @@ button { font: inherit; cursor: pointer; }
 .nav.is-scrolled { background: rgba(26, 11, 36, .82); backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 1px 0 rgba(255,255,255,.06); }
 .nav__inner { height: var(--nav-h); width: min(1280px, 100% - 40px); margin-inline: auto; display: flex; align-items: center; gap: 28px; color: #fff; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
-.brand__mark { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg, var(--gold-2), var(--amber)); box-shadow: 0 6px 20px -6px rgba(240,138,36,.7); }
+.brand__mark { width: 56px; height: 44px; display: grid; place-items: center; flex-shrink: 0; }
+.brand__mark img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 3px 8px rgba(0,0,0,.4)); }
 .brand__mark svg { width: 22px; fill: var(--plum-900); }
 .brand__text { display: flex; flex-direction: column; line-height: 1.1; }
 .brand__text strong { font-family: var(--f-display); font-size: 1.22rem; font-weight: 800; }
@@ -186,7 +187,7 @@ button { font: inherit; cursor: pointer; }
   border: 8px solid rgba(255,255,255,.08);
   box-shadow: 0 0 0 1px rgba(246,213,138,.35), 0 40px 120px -30px rgba(240,138,36,.55), var(--shadow-lg);
 }
-.arch img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; transform: scale(1.04); transition: transform 1.2s var(--ease); }
+.arch img { width: 100%; height: 100%; object-fit: cover; object-position: 46% 50%; transform: scale(1.04); transition: transform 1.2s var(--ease); }
 .hero__visual:hover .arch img { transform: scale(1.1); }
 .arch::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(26,11,36,.55)); }
 .badge-card {
@@ -255,7 +256,26 @@ button { font: inherit; cursor: pointer; }
 .pastor__photo { position: relative; }
 .pastor__frame { position: relative; border-radius: 240px 240px var(--r-lg) var(--r-lg); overflow: hidden; aspect-ratio: 3/4; box-shadow: var(--shadow-lg); background: var(--plum-800); }
 .pastor__frame::before { content: ""; position: absolute; inset: 14px; border: 1.5px solid rgba(246,213,138,.65); border-radius: 230px 230px 18px 18px; z-index: 2; pointer-events: none; }
-.pastor__frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.pastor__frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; transition: transform 1.2s var(--ease); }
+.pastor__photo:hover .pastor__frame img { transform: scale(1.04); }
+.pastor__years { position: absolute; left: -28px; top: 90px; z-index: 3; width: 124px; height: 124px; border-radius: 50%; display: grid; place-content: center; text-align: center; line-height: 1.1; color: var(--plum-900); background: linear-gradient(135deg, var(--gold-2), var(--gold) 45%, var(--amber)); box-shadow: 0 18px 40px -14px rgba(240,138,36,.8); border: 5px solid var(--cream); animation: float 7s ease-in-out infinite; }
+.pastor__years b { font-family: var(--f-display); font-size: 2.3rem; font-weight: 900; }
+.pastor__years span { font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+.pastor__lead { font-family: var(--f-display); font-style: italic; font-size: 1.45rem !important; line-height: 1.35; color: var(--plum-700) !important; margin-bottom: 18px; }
+
+/* First family */
+.family { margin-top: clamp(80px, 10vw, 130px); }
+.family__head { text-align: center; max-width: 760px; margin: 0 auto 50px; }
+.family__head .kicker { justify-content: center; }
+.family__head .kicker::after { content: ""; width: 34px; height: 2px; background: linear-gradient(90deg, var(--amber), var(--gold)); border-radius: 2px; }
+.family__head h3 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); font-weight: 800; }
+.family__head h3 em { color: var(--violet); }
+.family__head p { color: #4a3f4f; font-size: 1.08rem; }
+.family__strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; align-items: start; }
+.family__pic { aspect-ratio: 3 / 4; border-radius: var(--r-lg); box-shadow: var(--shadow-md); border: 6px solid #fff; }
+.family__pic:nth-child(even) { margin-top: 48px; }
+.family__pic img { object-position: 50% 18%; }
+.family__pic:nth-child(4) img { object-position: 50% 10%; }
 .pastor__sig { text-align: right; margin: 6px 10px 0 0; font-family: var(--f-script); font-size: 3.2rem; line-height: 1.1; color: var(--violet); transform: rotate(-4deg); }
 .pastor__copy > p:not(.kicker) { color: #4a3f4f; font-size: 1.08rem; }
 .creds { list-style: none; padding: 0; margin: 26px 0 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -440,6 +460,9 @@ button { font: inherit; cursor: pointer; }
 @media (max-width: 860px) {
   .welcome__grid, .pastor__grid, .connect__grid { grid-template-columns: 1fr; }
   .pastor__photo { max-width: 440px; margin-inline: auto; width: 100%; }
+  .family__strip { grid-template-columns: repeat(2, 1fr); }
+  .pastor__years { left: -10px; width: 104px; height: 104px; }
+  .pastor__years b { font-size: 1.9rem; }
   .mgrid { grid-template-columns: 1fr 1fr; }
   .mcard--feature { grid-column: span 2; grid-row: auto; min-height: 340px; }
   .ggrid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 190px; }
@@ -458,7 +481,9 @@ button { font: inherit; cursor: pointer; }
   .countdown__clock div { flex: 1; min-width: 0; }
   .badge-card { left: -14px; bottom: 24px; }
   .years-seal { right: -14px; width: 104px; height: 104px; }
-  .firstlady { flex-direction: column; align-items: flex-start; }
+  .family__strip { gap: 14px; }
+  .family__pic:nth-child(even) { margin-top: 28px; }
+  .brand__mark { width: 48px; height: 38px; }
   .firstlady img { width: 100%; height: 220px; }
   .watch__list img { width: 112px; }
   .visit__card { padding: 30px 24px; margin-inline: auto; }

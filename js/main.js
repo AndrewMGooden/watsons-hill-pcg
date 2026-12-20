@@ -266,17 +266,24 @@
 
   const box = $('.yt-embed');
   let ytApi = null, player = null, playerId = null, featured = null;
-  const loadYT = () => ytApi || (ytApi = new Promise(res => {
-    window.onYouTubeIframeAPIReady = res;
-    const sc = document.createElement('script');
-    sc.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(sc);
-  }));
+  const loadYT = () => {
+    if (window.YT && window.YT.Player) return Promise.resolve(true);
+    if (!ytApi) ytApi = new Promise(res => {
+      window.onYouTubeIframeAPIReady = () => res(true);
+      const sc = document.createElement('script');
+      sc.src = 'https://www.youtube.com/iframe_api';
+      sc.onerror = () => { ytApi = null; res(false); };   // blocked (ad blocker, strict browser)
+      document.head.appendChild(sc);
+    });
+    // never wait forever: after 8 s carry on without the player
+    return Promise.race([ytApi, new Promise(r => setTimeout(() => r(false), 8000))]);
+  };
   // Puts YouTube's real player in the Watch box. Its reported length tells us if it's live:
   // a stream that is broadcasting right now has a length of 0.
   async function mountPlayer(id) {
-    await loadYT();
+    if (!(await loadYT())) return null;
     return new Promise(res => {
+      setTimeout(() => res(player), 8000);
       box.innerHTML = '<div id="yt-player"></div>';
       playerId = id;
       player = new YT.Player('yt-player', {
@@ -307,32 +314,30 @@
     if (!latest.length) return;
     featured = latest[0];
     const age = Date.now() - new Date(featured.published).getTime();
-    const recent = age < CANDIDATE_MS;
 
-    if (recent) {
-      // Possibly live: load the real player for it and ask.
+    // Right away: newest video in the main box (as "Latest") and the next four in the list.
+    if (!player && box.dataset.id !== featured.id) {
+      box.dataset.id = featured.id;
+      const img = $('img', box);
+      if (img) {
+        img.onerror = () => { img.onerror = null; img.src = `https://i.ytimg.com/vi/${featured.id}/hqdefault.jpg`; };
+        img.src = `https://i.ytimg.com/vi/${featured.id}/maxresdefault.jpg`;
+        img.alt = niceTitle(featured.title);
+      }
+    }
+    if (!window.__liveNow || window.__liveNow !== niceTitle(featured.title)) showFeatured(featured, false);
+    $('#watch-list').innerHTML = latest.slice(1, 5).map(v => `
+      <li class="is-in"><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy">
+        <div><small>${esc(niceDate(v.published))}</small><strong>${esc(niceTitle(v.title))}</strong></div></a></li>`).join('');
+
+    // Then, if it's new enough to be a broadcast in progress, ask YouTube's player.
+    if (age < CANDIDATE_MS) {
       if (playerId !== featured.id || !player) await mountPlayer(featured.id);
       const streaming = !!player && typeof player.getDuration === 'function' && player.getDuration() === 0;
       const live = streaming && (age < FRESH_MS || inServiceWindow(Date.now()));
       showFeatured(featured, live);
-    } else {
-      if (!player && box.dataset.id !== featured.id) {
-        box.dataset.id = featured.id;
-        const img = $('img', box);
-        if (img) {
-          img.onerror = () => { img.onerror = null; img.src = `https://i.ytimg.com/vi/${featured.id}/hqdefault.jpg`; };
-          img.src = `https://i.ytimg.com/vi/${featured.id}/maxresdefault.jpg`;
-          img.alt = niceTitle(featured.title);
-        }
-      }
-      showFeatured(featured, false);
     }
-
-    const rest = latest.slice(1, 5);
-    $('#watch-list').innerHTML = rest.map(v => `
-      <li class="is-in"><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">
-        <img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy">
-        <div><small>${esc(niceDate(v.published))}</small><strong>${esc(niceTitle(v.title))}</strong></div></a></li>`).join('');
   }
   syncYouTube();
   setInterval(() => { if (!document.hidden) syncYouTube(); }, 60000);

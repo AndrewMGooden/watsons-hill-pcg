@@ -132,9 +132,10 @@
   /* ---------- YouTube click-to-load (fast page, privacy-friendly) ---------- */
   $$('.yt-embed').forEach(box => {
     box.addEventListener('click', () => {
+      if (box.querySelector('iframe')) return;   // the live player is already here
       const id = box.dataset.id;
       box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Watson's Hill service" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-    }, { once: true });
+    });
   });
 
   /* ---------- Gallery lightbox ---------- */
@@ -240,63 +241,87 @@
 
   /* ---------- Live stream + latest services, straight from YouTube ---------- */
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const RECENT_MS = 8 * 3600e3;                  // a video this new might still be streaming
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   function niceTitle(raw) {
     // "Welcome To Service Sunday-December 13,2026-Thanks For Joining Us!" -> "Sunday Service"
     let name = raw.split(/\s*-\s*/)[0].replace(/^welcome to (our )?/i, '').trim();
-    if (/^service( sunday)?$/i.test(name) || /^service[-, ]+sunday$/i.test(name)) name = 'Sunday Service';
+    if (/^service( sunday)?$/i.test(name)) name = 'Sunday Service';
     return name || raw;
   }
   function niceDate(iso) {
     const d = new Date(new Date(iso).getTime() + JA_OFFSET);
     return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
   }
+
+  const box = $('.yt-embed');
+  let ytApi = null, player = null, playerId = null, featured = null;
+  const loadYT = () => ytApi || (ytApi = new Promise(res => {
+    window.onYouTubeIframeAPIReady = res;
+    const sc = document.createElement('script');
+    sc.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(sc);
+  }));
+  // Puts YouTube's real player in the Watch box. Its reported length tells us if it's live:
+  // a stream that is broadcasting right now has a length of 0.
+  async function mountPlayer(id) {
+    await loadYT();
+    return new Promise(res => {
+      box.innerHTML = '<div id="yt-player"></div>';
+      playerId = id;
+      player = new YT.Player('yt-player', {
+        videoId: id, width: '100%', height: '100%', host: 'https://www.youtube-nocookie.com',
+        playerVars: { rel: 0, playsinline: 1 },
+        events: { onReady: () => res(player), onError: () => res(null) },
+      });
+    });
+  }
+  function showFeatured(v, live) {
+    window.__liveNow = live ? niceTitle(v.title) : null;
+    const chip = $('#watch-chip');
+    chip.textContent = live ? '● Live now' : 'Latest';
+    chip.classList.toggle('chip--live', live);
+    $('#watch-title').textContent = live ? niceTitle(v.title) : `${niceTitle(v.title)} · ${niceDate(v.published)}`;
+    $('#watch-desc').textContent = live
+      ? "We're streaming right now. Press play and worship with us live!"
+      : "Thanks for joining us! Worship with the Watson's Hill family wherever you are.";
+    renderCountdown();
+  }
   async function syncYouTube() {
-    let data;
+    let latest;
     try {
       const r = await fetch('/api/youtube', { cache: 'no-store' });
       if (!r.ok) return;
-      data = await r.json();
+      latest = (await r.json()).latest || [];
     } catch (_) { return; }                       // offline or local preview: keep the built-in list
-    const latest = data.latest || [];
-    const box = $('.yt-embed');
-    const playing = !!box.querySelector('iframe');
-    let featured;
-    if (data.live && data.id) {
-      const match = latest.find(v => v.id === data.id);
-      featured = { id: data.id, title: match ? niceTitle(match.title) : 'Live Service', live: true };
-      window.__liveNow = featured.title;
-    } else if (latest[0]) {
-      featured = { id: latest[0].id, title: niceTitle(latest[0].title), date: niceDate(latest[0].published) };
-      window.__liveNow = null;
-    }
-    renderCountdown();
-    if (featured && !(playing && box.dataset.id === featured.id)) {
-      box.dataset.id = featured.id;
-      if (!playing) {
+    if (!latest.length) return;
+    featured = latest[0];
+    const recent = Date.now() - new Date(featured.published).getTime() < RECENT_MS;
+
+    if (recent) {
+      // Possibly live: load the real player for it and ask.
+      if (playerId !== featured.id || !player) await mountPlayer(featured.id);
+      const live = !!player && typeof player.getDuration === 'function' && player.getDuration() === 0;
+      showFeatured(featured, live);
+    } else {
+      if (!player && box.dataset.id !== featured.id) {
+        box.dataset.id = featured.id;
         const img = $('img', box);
-        img.onerror = () => { img.onerror = null; img.src = `https://i.ytimg.com/vi/${featured.id}/hqdefault.jpg`; };
-        img.src = featured.live ? `https://i.ytimg.com/vi/${featured.id}/hqdefault_live.jpg` : `https://i.ytimg.com/vi/${featured.id}/maxresdefault.jpg`;
-        img.alt = featured.title;
-        $('.yt-embed__play', box).setAttribute('aria-label', `Play ${featured.title}`);
+        if (img) {
+          img.onerror = () => { img.onerror = null; img.src = `https://i.ytimg.com/vi/${featured.id}/hqdefault.jpg`; };
+          img.src = `https://i.ytimg.com/vi/${featured.id}/maxresdefault.jpg`;
+          img.alt = niceTitle(featured.title);
+        }
       }
-      const chip = $('#watch-chip');
-      chip.textContent = featured.live ? '● Live now' : 'Latest';
-      chip.classList.toggle('chip--live', !!featured.live);
-      $('#watch-title').textContent = featured.live ? featured.title : `${featured.title} · ${featured.date}`;
-      $('#watch-desc').textContent = featured.live
-        ? "We're streaming right now. Press play and worship with us live!"
-        : "Thanks for joining us! Worship with the Watson's Hill family wherever you are.";
+      showFeatured(featured, false);
     }
-    const rest = latest.filter(v => !featured || v.id !== featured.id).slice(0, 4);
-    if (rest.length) {
-      $('#watch-list').innerHTML = rest.map(v => `
-        <li class="is-in"><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">
-          <img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy">
-          <div><small>${esc(niceDate(v.published))}</small><strong>${esc(niceTitle(v.title))}</strong></div></a></li>`).join('');
-    }
+
+    const rest = latest.slice(1, 5);
+    $('#watch-list').innerHTML = rest.map(v => `
+      <li class="is-in"><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy">
+        <div><small>${esc(niceDate(v.published))}</small><strong>${esc(niceTitle(v.title))}</strong></div></a></li>`).join('');
   }
-  // the yt-embed click handler reads data-id when clicked, so it always plays the current video
   syncYouTube();
   setInterval(() => { if (!document.hidden) syncYouTube(); }, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) syncYouTube(); });

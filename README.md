@@ -3,6 +3,8 @@
 Website for Watson's Hill Pentecostal Church of God, Downs District, Manchester, Jamaica.
 Senior Pastor: Rev. Kayan Powell.
 
+**Live site:** https://watsons-hill-pcg.netlify.app
+
 A static site (HTML, CSS and JavaScript, no build step):
 
 - `index.html`: the whole page

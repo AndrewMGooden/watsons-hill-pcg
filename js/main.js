@@ -95,6 +95,13 @@
   let lastKey = '';
   function renderCountdown() {
     const now = Date.now();
+    if (window.__liveNow) {                     // YouTube says we're broadcasting right now
+      cd.classList.add('is-live');
+      $('.countdown__kicker').textContent = '● Live now on YouTube';
+      $('#cd-name').textContent = window.__liveNow;
+      $('#cd-when').innerHTML = '<a href="#watch" style="color:#f6d58a">Watch the livestream →</a>';
+      return;
+    }
     const ev = nextEvent(now);
     if (!ev) return;
     $('#cd-name').textContent = ev.name;
@@ -230,6 +237,69 @@
     addEventListener('resize', resize);
     requestAnimationFrame(loop);
   }
+
+  /* ---------- Live stream + latest services, straight from YouTube ---------- */
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function niceTitle(raw) {
+    // "Welcome To Service Sunday-December 13,2026-Thanks For Joining Us!" -> "Sunday Service"
+    let name = raw.split(/\s*-\s*/)[0].replace(/^welcome to (our )?/i, '').trim();
+    if (/^service( sunday)?$/i.test(name) || /^service[-, ]+sunday$/i.test(name)) name = 'Sunday Service';
+    return name || raw;
+  }
+  function niceDate(iso) {
+    const d = new Date(new Date(iso).getTime() + JA_OFFSET);
+    return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+  }
+  async function syncYouTube() {
+    let data;
+    try {
+      const r = await fetch('/api/youtube', { cache: 'no-store' });
+      if (!r.ok) return;
+      data = await r.json();
+    } catch (_) { return; }                       // offline or local preview: keep the built-in list
+    const latest = data.latest || [];
+    const box = $('.yt-embed');
+    const playing = !!box.querySelector('iframe');
+    let featured;
+    if (data.live && data.id) {
+      const match = latest.find(v => v.id === data.id);
+      featured = { id: data.id, title: match ? niceTitle(match.title) : 'Live Service', live: true };
+      window.__liveNow = featured.title;
+    } else if (latest[0]) {
+      featured = { id: latest[0].id, title: niceTitle(latest[0].title), date: niceDate(latest[0].published) };
+      window.__liveNow = null;
+    }
+    renderCountdown();
+    if (featured && !(playing && box.dataset.id === featured.id)) {
+      box.dataset.id = featured.id;
+      if (!playing) {
+        const img = $('img', box);
+        img.onerror = () => { img.onerror = null; img.src = `https://i.ytimg.com/vi/${featured.id}/hqdefault.jpg`; };
+        img.src = featured.live ? `https://i.ytimg.com/vi/${featured.id}/hqdefault_live.jpg` : `https://i.ytimg.com/vi/${featured.id}/maxresdefault.jpg`;
+        img.alt = featured.title;
+        $('.yt-embed__play', box).setAttribute('aria-label', `Play ${featured.title}`);
+      }
+      const chip = $('#watch-chip');
+      chip.textContent = featured.live ? '● Live now' : 'Latest';
+      chip.classList.toggle('chip--live', !!featured.live);
+      $('#watch-title').textContent = featured.live ? featured.title : `${featured.title} · ${featured.date}`;
+      $('#watch-desc').textContent = featured.live
+        ? "We're streaming right now. Press play and worship with us live!"
+        : "Thanks for joining us! Worship with the Watson's Hill family wherever you are.";
+    }
+    const rest = latest.filter(v => !featured || v.id !== featured.id).slice(0, 4);
+    if (rest.length) {
+      $('#watch-list').innerHTML = rest.map(v => `
+        <li class="is-in"><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy">
+          <div><small>${esc(niceDate(v.published))}</small><strong>${esc(niceTitle(v.title))}</strong></div></a></li>`).join('');
+    }
+  }
+  // the yt-embed click handler reads data-id when clicked, so it always plays the current video
+  syncYouTube();
+  setInterval(() => { if (!document.hidden) syncYouTube(); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) syncYouTube(); });
 
   $('#year').textContent = new Date().getFullYear();
 })();
